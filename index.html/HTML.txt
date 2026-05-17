@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية عيد ميلاد</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tahoma', Arial, sans-serif;
+      background: linear-gradient(135deg, #111827, #3b0764, #be185d);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 30px rgba(255,255,255,0.15);
+      z-index: 2;
+    }
+
+    .gift-box {
+      width: 180px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      animation: bounce 2s infinite;
+    }
+
+    .gift-box:hover {
+      transform: scale(1.08);
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 22px;
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255,255,255,0.8);
+      font-size: 24px;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div id="questionBox">
+      <h1 style="font-size:42px;">رسالة بسيطة لك ✨</h1>
+      <p style="font-size:24px;">هل في مكان صغير لدر داخل قلبك؟ ❤️</p>
+
+      <div style="margin-top:20px;">
+        <button id="yesBtn" onclick="showGift()" style="padding:12px 30px;font-size:22px;border:none;border-radius:12px;cursor:pointer;">أكيد ❤️</button>
+
+        <button id="noBtn" onclick="moveNoButton()" style="padding:12px 30px;font-size:22px;border:none;border-radius:12px;cursor:pointer;position:relative;">لا 🤍</button>
+      </div>
+    </div>
+
+    <div id="giftSection" style="display:none;">
+
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png"
+      alt="Gift"
+      class="gift-box"
+      onclick="openGift()"
+    />
+
+    <div class="message" id="message">
+      <h1>✨ عيد ميلاد سعيد ✨</h1>
+      <p>
+كل عام وانتي بخير در ❤️        وانشوفج بأفضل الأماكن ويه اجتهادج وطموحج ✨ ✨
+        <br><br>
+     وأتمنى تبقين سعيدة دوم وتحققين كل اللي تتمنيه 💝 💝
+      </p>
+    </div>
+    </div>
+  </div>
+
+  <script>
+    function showGift() {
+      document.getElementById('questionBox').style.display = 'none';
+      document.getElementById('giftSection').style.display = 'block';
+    }
+
+    function moveNoButton() {
+      const noBtn = document.getElementById('noBtn');
+      noBtn.style.position = 'absolute';
+      noBtn.style.top = Math.random() * 70 + '%';
+      noBtn.style.left = Math.random() * 70 + '%';
+    }
+
+    function openGift() {
+      document.querySelector('.gift-box').style.display = 'none';
+      document.getElementById('message').style.display = 'block';
+
+      for (let i = 0; i < 40; i++) {
+        createHeart();
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+  </script>
+
+</body>
+</html>
